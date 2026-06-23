@@ -1,0 +1,13 @@
+& .MuiMenuItem-root:hover {
+  bgcolor: '#5fb0d6',
+}
+
+
+& .MuiMenuItem-root.Mui-selected {
+  bgcolor: '#00b0ff',
+}
+
+
+& .MuiMenuItem-root.Mui-selected:hover {
+  bgcolor: '#0    091ea',
+}
