@@ -5,11 +5,15 @@ import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
+import { Provider } from 'react-redux';
+import store from './store';
+
 
 import List from "./list/List";
 import Main from "./main/Main";
 import Building from './building/Building';
 import Chart from "./chart/Chart";
+import Testing from "./testing/Testing"
 const router = createBrowserRouter([
   {
     path: "",
@@ -25,7 +29,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/diagram",
-    element:<Chart />
+    element: <Chart />
+  },
+  {
+    path: "/quiz",
+    element: <Testing />
   }
 ]);
 
@@ -35,7 +43,9 @@ const root = ReactDOM.createRoot(
 
 root.render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <Provider store={store}>
+      <RouterProvider router={router} />
+    </Provider>
   </React.StrictMode>
 );
 

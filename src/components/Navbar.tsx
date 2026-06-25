@@ -66,6 +66,11 @@ function Navbar({ active }: ComponentProps) {
                                 Диаграммы
                             </Button>
                         </Link>
+                        <Link to="/quiz">
+                            <Button variant={active === "4" ? "contained" : "text"} color="info" size="medium">
+                                Проверь себя
+                            </Button>
+                        </Link>
                     </Box>
                     <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
                         <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
@@ -105,6 +110,9 @@ function Navbar({ active }: ComponentProps) {
                                 </Link>
                                 <Link to="/diagram">
                                     <MenuItem selected={active === "3"}>Диаграммы</MenuItem>
+                                </Link>
+                                <Link to="/quiz">
+                                    <MenuItem selected={active === "4"}>Проверь себя</MenuItem>
                                 </Link>
                             </MenuList>
                         </Drawer>
