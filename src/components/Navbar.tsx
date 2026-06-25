@@ -12,12 +12,12 @@ import React, { useState } from 'react';
 import MenuItem from '@mui/material/MenuItem';
 import MenuList from '@mui/material/MenuList';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-
+import { Link } from 'react-router-dom';
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between',    
+    justifyContent: 'space-between',
     flexShrink: 0,
     borderRadius: `calc(${theme.shape.borderRadius}px + 8px)`,
     border: '1px solid',
@@ -51,15 +51,21 @@ function Navbar({ active }: ComponentProps) {
                         Самые высокие здания и сооружения
                     </Typography>
                     <Box sx={{ display: { xs: 'none', md: 'flex' } }}>
-                        <Button variant={active === "1" ? "contained" : "text"} color="info" size="medium">
-                            Главная
-                        </Button>
-                        <Button variant={active === "2" ? "contained" : "text"} color="info" size="medium">
-                            Список зданий
-                        </Button>
-                        <Button variant={active === "3" ? "contained" : "text"} color="info" size="medium">
-                            Контакты
-                        </Button>
+                        <Link to="/">
+                            <Button variant={active === "1" ? "contained" : "text"} color="info" size="medium">
+                                Главная
+                            </Button>
+                        </Link>
+                        <Link to="/list">
+                            <Button variant={active === "2" ? "contained" : "text"} color="info" size="medium">
+                                Список зданий
+                            </Button>
+                        </Link>
+                        <Link to="/diagram">
+                            <Button variant={active === "3" ? "contained" : "text"} color="info" size="medium">
+                                Диаграммы
+                            </Button>
+                        </Link>
                     </Box>
                     <Box sx={{ display: { xs: 'flex', md: 'none' } }}>
                         <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
@@ -91,15 +97,21 @@ function Navbar({ active }: ComponentProps) {
                                     bgcolor: '#0091ea',
                                 },
                             }}>
-                                <MenuItem selected={active === "1"}> Главная </MenuItem>
-                                <MenuItem selected={active === "2"}>Список зданий</MenuItem>
-                                <MenuItem selected={active === "3"}>Контакты</MenuItem>
+                                <Link to="/">
+                                    <MenuItem selected={active === "1"}> Главная </MenuItem>
+                                </Link>
+                                <Link to="/list">
+                                    <MenuItem selected={active === "2"}>Список зданий</MenuItem>
+                                </Link>
+                                <Link to="/diagram">
+                                    <MenuItem selected={active === "3"}>Диаграммы</MenuItem>
+                                </Link>
                             </MenuList>
                         </Drawer>
                     </Box>
                 </StyledToolbar>
             </Container>
-        </AppBar>
+        </AppBar >
     );
 }
 export default Navbar;
